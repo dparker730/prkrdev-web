@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>PRKR icon concepts</title>
+<style>
+body{margin:0;background:#1a2430;font-family:ui-monospace,Consolas,monospace;color:#eaf6ff;padding:28px}
+.r{display:grid;grid-template-columns:90px 1fr 1fr 1fr 1fr;gap:16px;align-items:center;margin-bottom:16px}
+.r>div:first-child{color:#86a3b8;font-size:12px}
+.c{background:#0f161e;border-radius:12px;height:130px;display:flex;align-items:center;justify-content:center;gap:12px}
+.tab{background:#0a1118;border-radius:8px;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;border:1px solid #1e3347}
+.ph{background:linear-gradient(160deg,#16324a,#0a1118);padding:14px;border-radius:16px;display:flex;gap:10px}.ph i{width:48px;height:48px;border-radius:22%;background:#ffffff18}
+h4{margin:0 0 10px;font-size:11px;color:#86a3b8;font-weight:400;display:grid;grid-template-columns:90px 1fr 1fr 1fr 1fr;gap:16px}
+</style>
+<h4><span></span><span>Large</span><span>Favicon + tab</span><span>Home screen</span><span>Avatar + sizes</span></h4>
+<script>
+for(const [n,f] of [['A · P + cursor','a-p-cursor'],['B · P in brackets','b-p-bracket'],['C · Cyan block','c-p-block'],['D · P in window','d-p-window']]){
+document.body.insertAdjacentHTML('beforeend',`<div class=r><div>${n}</div>
+<div class=c><img src=concepts/${f}.svg width=96></div>
+<div class=c><div class=tab><img src=concepts/${f}.svg width=16>PRKR</div></div>
+<div class=c><div class=ph><i></i><img src=concepts/${f}.svg width=48 style="border-radius:22%"><i></i></div></div>
+<div class=c><img src=concepts/${f}.svg width=64 style="border-radius:50%"><img src=concepts/${f}.svg width=32><img src=concepts/${f}.svg width=16></div></div>`)}
+</script>

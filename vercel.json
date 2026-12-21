@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "prkrdev.io" }], "destination": "https://prkrdev.com/$1", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.prkrdev.io" }], "destination": "https://prkrdev.com/$1", "permanent": true }
+  ]
+}

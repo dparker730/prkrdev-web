@@ -7,13 +7,14 @@
 <meta name="description" content="Small, focused apps from an independent developer: Cortana MCC, Detcoins and Sans.">
 <meta property="og:title" content="prkrdev — apps by Parker">
 <meta property="og:description" content="Small, focused apps from an independent developer: Cortana MCC, Detcoins and Sans.">
-<meta property="og:url" content="https://prkrdev.com">
+<meta property="og:url" content="https://www.prkrdev.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://prkrdev.com/og.png">
-<meta name="twitter:image" content="https://prkrdev.com/og.png">
-<link rel="canonical" href="https://prkrdev.com/">
+<meta property="og:image" content="https://www.prkrdev.com/og.png">
+<meta name="twitter:image" content="https://www.prkrdev.com/og.png">
+<link rel="canonical" href="https://www.prkrdev.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PRKRdev","url":"https://www.prkrdev.com/","logo":"https://www.prkrdev.com/og.png","sameAs":["https://www.instagram.com/prkrdev","https://www.tiktok.com/@prkrdev","https://x.com/prkr_dev","https://www.reddit.com/user/prkrdev","https://www.youtube.com/@prkrdev"]}</script>
 <style>
 :root{color-scheme:dark;--bg:#0a1118;--card:#101b26;--line:#1e3347;--fg:#eaf6ff;--mute:#86a3b8;--acc:#5ee1ff}
 *{box-sizing:border-box}
@@ -38,6 +39,18 @@ a{color:var(--acc)}
 .card:hover strong::after,.card:focus-visible strong::after{color:var(--acc)}
 .card span{color:var(--mute)}
 ul{list-style:none;padding:0;margin:0;display:flex;gap:20px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#t{display:flex;gap:8px;font:1rem ui-monospace,Consolas,monospace;margin:0 0 1rem}
+#t span{color:var(--acc)}
+#q{flex:1;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;padding:2px 0;outline:0}
+#q:focus{border-color:var(--acc)}
+#o{font:.9rem ui-monospace,Consolas,monospace;color:var(--mute);white-space:pre-wrap;margin:0 0 1.5rem;min-height:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.dot.ok{background:#3ddc84}
+.dot.down{background:#ff6b6b}
+.card{transition:transform .15s ease-out,border-color .15s}
+#cp{margin-left:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--acc);font:.75rem ui-monospace,Consolas,monospace;padding:1px 10px;cursor:pointer}
+#cp:hover,#cp:focus-visible{border-color:var(--acc)}
 footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 </style>
 </head>
@@ -45,6 +58,8 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 <main>
 <h1 aria-label="PRKRdev"><span aria-hidden="true">&gt;</span> <b aria-hidden="true">PRKR</b><i aria-hidden="true">dev</i><span aria-hidden="true">_</span></h1>
 <p>Small, focused apps from an independent developer.</p>
+<form id="t" hidden><label for="q" class="sr">Type a command</label><span aria-hidden="true">&gt;</span><input id="q" placeholder="type help" spellcheck="false" autocomplete="off"></form>
+<pre id="o" aria-live="polite"></pre>
 
 <h2>Apps</h2>
 <a class="card" href="https://www.cortanamcc.com">
@@ -70,7 +85,7 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 </ul>
 
 <h2>Contact</h2>
-<a href="mailto:prkrdev@proton.me">prkrdev@proton.me</a>
+<a href="mailto:prkrdev@proton.me">prkrdev@proton.me</a><button id="cp" type="button" hidden>copy</button>
 
 <footer>© <script>document.write(new Date().getFullYear())</script> prkrdev</footer>
 </main>
@@ -86,5 +101,33 @@ if(k<txt[i].length)els[i].textContent+=txt[i][k++];else{i++;k=0}
 setTimeout(type,k?90+Math.random()*70:0)})();
 }
 </script>
+<script>
+const cards=[...document.querySelectorAll('.card')],name=c=>[...c.querySelector('strong').childNodes].find(n=>n.nodeType==3).textContent.trim();
+// status dots: no-cors fetch resolves (opaque) when the site answers; only a network error marks it down
+cards.forEach(c=>{const d=document.createElement('u');d.className='dot';d.setAttribute('role','img');d.setAttribute('aria-label','status unknown');c.querySelector('strong').prepend(d);
+const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+fetch(c.href,{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>{d.className='dot ok';d.setAttribute('aria-label','reachable')}).catch(e=>{if(e.name!='AbortError'){d.className='dot down';d.setAttribute('aria-label','unreachable')}}).finally(()=>clearTimeout(t))});
+// card tilt (pointer devices, no reduced motion)
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)cards.forEach(c=>{
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`});
+c.addEventListener('pointerleave',()=>c.style.transform='')});
+// copy email
+const cp=document.getElementById('cp');
+if(navigator.clipboard){cp.hidden=false;cp.onclick=()=>navigator.clipboard.writeText('prkrdev@proton.me').then(()=>{cp.textContent='copied_';setTimeout(()=>cp.textContent='copy',1500)})}
+// command prompt: additive, the page works without it
+const f=document.getElementById('t'),q=document.getElementById('q'),o=document.getElementById('o');f.hidden=false;
+const C={help:()=>'apps  follow  contact  about  open <1-3>  clear',
+apps:()=>cards.map((c,i)=>(i+1)+'  '+name(c)).join('\n'),
+follow:()=>[...document.querySelectorAll('ul a')].map(a=>a.textContent).join('  '),
+contact:()=>'prkrdev@proton.me',
+about:()=>document.querySelector('p').textContent,
+clear:()=>''};
+f.onsubmit=e=>{e.preventDefault();const v=q.value.trim().toLowerCase();q.value='';if(!v)return;
+const m=v.match(/^open\s+([1-9])$/);
+if(m&&cards[m[1]-1]){o.textContent='opening '+name(cards[m[1]-1])+'...';cards[m[1]-1].click()}
+else o.textContent=C[v]?C[v]():'command not found: '+v+' (try help)'};
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

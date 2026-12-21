@@ -38,14 +38,15 @@ h1 span{color:var(--acc)}
 p{color:var(--mute);margin:0 0 2rem}
 h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:2.5rem 0 .75rem}
 a{color:var(--acc)}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--fg)}
-.card+.card{margin-top:12px}
+.card,.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--fg)}
+.card+.card,.tool+.tool{margin-top:12px}
 .card:hover,.card:focus-visible{border-color:var(--acc)}
-.card strong{display:flex;align-items:center;gap:10px;font-size:1.15rem}
-.card strong i{font:normal .7rem ui-monospace,Consolas,monospace;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.card strong,.tool strong{display:flex;align-items:center;gap:10px;font-size:1.15rem}
+.card strong i,.tool strong i{font:normal .7rem ui-monospace,Consolas,monospace;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .card strong::after{content:"\2197";margin-left:auto;color:var(--mute)}
 .card:hover strong::after,.card:focus-visible strong::after{color:var(--acc)}
-.card span{color:var(--mute)}
+.card span,.tool span{color:var(--mute)}
+.tool strong i.local{border-style:dashed;color:var(--mute)}
 ul{list-style:none;padding:0;margin:0;display:flex;gap:20px;flex-wrap:wrap}
 .now{font:.85rem ui-monospace,Consolas,monospace;margin:0 0 1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -61,7 +62,7 @@ ul{list-style:none;padding:0;margin:0;display:flex;gap:20px;flex-wrap:wrap}
 #cp{margin-left:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--acc);font:.75rem ui-monospace,Consolas,monospace;padding:1px 10px;cursor:pointer}
 #cp:hover,#cp:focus-visible{border-color:var(--acc)}
 footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
-@media print{body{background:#fff;color:#000}a,h1 span{color:#000}p,h2,footer,.now{color:#333}.card{border-color:#999;background:none;color:#000}#t,#o,#cp,.dot{display:none}}
+@media print{body{background:#fff;color:#000}a,h1 span{color:#000}p,h2,footer,.now{color:#333}.card,.tool{border-color:#999;background:none;color:#000}#t,#o,#cp,.dot{display:none}}
 </style>
 </head>
 <body>
@@ -85,6 +86,16 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 <strong>Sans <i>Blog platform</i></strong>
 <span>AI-powered blogging platform to research, write and publish.</span>
 </a>
+
+<h2>Tools</h2>
+<div class="tool">
+<strong>transcript-decoder <i class="local">Local tool</i></strong>
+<span>Turns YouTube guide transcripts into token-lean Markdown and a searchable index for AI coding agents.</span>
+</div>
+<div class="tool">
+<strong>Settled <i class="local">Local tool</i></strong>
+<span>Local-first household budgeting and net-worth tracker. Your data stays in a SQLite file.</span>
+</div>
 
 <h2>About</h2>
 <p id="ab">I'm Dan — a CS grad and USMC vet transitioning into software development. I enjoy building practical, real-world apps to simplify my life.</p>

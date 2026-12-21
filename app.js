@@ -25,7 +25,8 @@ if(navigator.clipboard){cp.hidden=false;cp.onclick=()=>navigator.clipboard.write
 // command prompt: additive, the page works without it
 const f=document.getElementById('t'),q=document.getElementById('q'),o=document.getElementById('o');f.hidden=false;
 const T=[['ice','#5ee1ff'],['green','#3ddc84'],['amber','#ffb347'],['violet','#a78bfa']];let ti=0;
-const C={help:()=>'apps  follow  contact  about  open <1-3>  clear\n\u2191 history  tab completes  / focuses',
+const C={help:()=>'apps  tools  follow  contact  about  open <1-3>  clear\n\u2191 history  tab completes  / focuses',
+tools:()=>[...document.querySelectorAll('.tool strong')].map(e=>e.firstChild.textContent.trim()).join('  '),
 apps:()=>cards.map((c,i)=>(i+1)+'  '+name(c)).join('\n'),
 follow:()=>[...document.querySelectorAll('ul a')].map(a=>a.textContent).join('  '),
 contact:()=>'prkrdev@proton.me',

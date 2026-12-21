@@ -1,6 +1,22 @@
 {
   "redirects": [
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "prkrdev.io" }], "destination": "https://prkrdev.com/$1", "permanent": true },
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.prkrdev.io" }], "destination": "https://prkrdev.com/$1", "permanent": true }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "prkrdev.io" }], "destination": "https://www.prkrdev.com/$1", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.prkrdev.io" }], "destination": "https://www.prkrdev.com/$1", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.cortanamcc.com https://cortanamcc.com https://detcoins.club https://www.detcoins.club https://sansblog.app https://www.sansblog.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/(og.png|favicon.svg|favicon-32.png|icon-192.png|icon-512.png|apple-touch-icon.png)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
   ]
 }

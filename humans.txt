@@ -1,0 +1,8 @@
+/* TEAM */
+Developer: Dan Parker
+Site: https://www.prkrdev.com
+Contact: prkrdev@proton.me
+
+/* SITE */
+Hand-written HTML, CSS and JavaScript. No framework, no build step.
+Hosted on Vercel.

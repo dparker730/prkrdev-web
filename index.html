@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PRKRdev — apps by Parker</title>
-<meta name="description" content="Indie apps by Parker. Cortana MCC, Detcoins and Sans.">
+<meta name="description" content="Small, focused apps from an independent developer: Cortana MCC, Detcoins and Sans.">
 <meta property="og:title" content="prkrdev — apps by Parker">
-<meta property="og:description" content="Indie apps by Parker: Cortana MCC, Detcoins and Sans.">
+<meta property="og:description" content="Small, focused apps from an independent developer: Cortana MCC, Detcoins and Sans.">
 <meta property="og:url" content="https://prkrdev.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,10 @@ a{color:var(--acc)}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--fg)}
 .card+.card{margin-top:12px}
 .card:hover,.card:focus-visible{border-color:var(--acc)}
-.card strong{display:block;font-size:1.15rem}
+.card strong{display:flex;align-items:center;gap:10px;font-size:1.15rem}
+.card strong i{font:normal .7rem ui-monospace,Consolas,monospace;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.card strong::after{content:"\2197";margin-left:auto;color:var(--mute)}
+.card:hover strong::after,.card:focus-visible strong::after{color:var(--acc)}
 .card span{color:var(--mute)}
 ul{list-style:none;padding:0;margin:0;display:flex;gap:20px;flex-wrap:wrap}
 footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
@@ -38,19 +41,19 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 <body>
 <main>
 <h1><span>&gt;</span> <b>PRKR</b>dev<span>_</span></h1>
-<p>Indie apps by Parker.</p>
+<p>Small, focused apps from an independent developer.</p>
 
 <h2>Apps</h2>
 <a class="card" href="https://www.cortanamcc.com">
-<strong>Cortana MCC</strong>
+<strong>Cortana MCC <i>Web app</i></strong>
 <span>Achievement tracker and guide hub for Halo: The Master Chief Collection.</span>
 </a>
 <a class="card" href="https://detcoins.club">
-<strong>Detcoins</strong>
+<strong>Detcoins <i>Marketplace</i></strong>
 <span>Marketplace for Marine Security Guard challenge coins and unit merch. Proceeds fund detachment MWR.</span>
 </a>
 <a class="card" href="https://sansblog.app">
-<strong>Sans</strong>
+<strong>Sans <i>Blog platform</i></strong>
 <span>AI-powered blogging platform to research, write and publish.</span>
 </a>
 

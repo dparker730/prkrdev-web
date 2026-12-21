@@ -28,7 +28,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:12vh 24px 48px}
-h1{font-size:2.4rem;margin:0 0 .25em;letter-spacing:-.02em}
+.hd{display:flex;align-items:center;gap:14px;margin:0 0 .25em}.hd img{border-radius:10px;border:1px solid var(--line);flex:none}
+h1{font-size:2.4rem;margin:0;letter-spacing:-.02em}
 h1{font-family:ui-monospace,Consolas,monospace;font-weight:300}
 h1 b{font-weight:800}
 h1 i{font-style:normal}
@@ -67,7 +68,7 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 </head>
 <body>
 <main>
-<h1 aria-label="PRKRdev"><span aria-hidden="true">&gt;</span> <b aria-hidden="true">PRKR</b><i aria-hidden="true">dev</i><span aria-hidden="true">_</span></h1>
+<div class="hd"><img src="/favicon.svg" alt="" width="44" height="44"><h1 aria-label="PRKRdev"><span aria-hidden="true">&gt;</span> <b aria-hidden="true">PRKR</b><i aria-hidden="true">dev</i><span aria-hidden="true">_</span></h1></div>
 <p>Small, focused apps from an independent developer.</p>
 <form id="t" hidden><label for="q" class="sr">Type a command</label><span aria-hidden="true">&gt;</span><input id="q" placeholder="type help" spellcheck="false" autocomplete="off"></form>
 <pre id="o" aria-live="polite"></pre>

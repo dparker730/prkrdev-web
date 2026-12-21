@@ -15,13 +15,16 @@
 <link rel="canonical" href="https://prkrdev.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#0b0f14;--card:#141b24;--line:#233040;--fg:#e8eef5;--mute:#8da0b5;--acc:#3ddc84}
+:root{color-scheme:dark;--bg:#0a1118;--card:#101b26;--line:#1e3347;--fg:#eaf6ff;--mute:#86a3b8;--acc:#5ee1ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:12vh 24px 48px}
 h1{font-size:2.4rem;margin:0 0 .25em;letter-spacing:-.02em}
 h1{font-family:ui-monospace,Consolas,monospace;font-weight:300}
 h1 b{font-weight:800}
+h1 i{font-style:normal}
+@keyframes bl{50%{opacity:0}}
+h1 .blink{animation:bl 1s steps(1) infinite}
 h1 span{color:var(--acc)}
 p{color:var(--mute);margin:0 0 2rem}
 h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:2.5rem 0 .75rem}
@@ -40,7 +43,7 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 </head>
 <body>
 <main>
-<h1><span>&gt;</span> <b>PRKR</b>dev<span>_</span></h1>
+<h1 aria-label="PRKRdev"><span aria-hidden="true">&gt;</span> <b aria-hidden="true">PRKR</b><i aria-hidden="true">dev</i><span aria-hidden="true">_</span></h1>
 <p>Small, focused apps from an independent developer.</p>
 
 <h2>Apps</h2>
@@ -71,5 +74,17 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 
 <footer>© <script>document.write(new Date().getFullYear())</script> prkrdev</footer>
 </main>
+<script>
+// typewriter: types the wordmark, then the "_" cursor blinks; skipped for reduced-motion users
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const [a,b,d,c]=document.querySelector('h1').children,els=[a,b,d],txt=els.map(e=>e.textContent);
+els.forEach(e=>e.textContent='');
+let i=0,k=0;
+(function type(){
+if(i==els.length)return c.classList.add('blink');
+if(k<txt[i].length)els[i].textContent+=txt[i][k++];else{i++;k=0}
+setTimeout(type,k?90+Math.random()*70:0)})();
+}
+</script>
 </body>
 </html>

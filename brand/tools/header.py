@@ -27,3 +27,23 @@ def make(W,H,name):
     d.text((x0,H*.54*S+106*k*S),apps,font=fa,fill=MUT,anchor='ls')
     im.save(os.path.join(OUT,name))
 make(1500,500,'header-x.png'); make(1584,396,'header-linkedin.png')
+
+# YouTube: 2560x1440, everything inside the centred 1546x423 "all devices" safe area; avatar sits below the banner, so centre the text.
+def youtube():
+    W,H=2560,1440
+    im=Image.new('RGBA',(W,H),BG+(255,)); od=ImageDraw.Draw(im)
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
+    for i,a in enumerate((10,10,28,10,10)):
+        x=W*.5+(i-2)*160
+        od.line([(x+H*.5,-20),(x-H*.5,H+20)],fill=(255,255,255,a),width=3)
+    im=Image.alpha_composite(im,ov).convert('RGB'); d=ImageDraw.Draw(im)
+    fb=ImageFont.truetype('C:/Windows/Fonts/consolab.ttf',190); fr=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',190)
+    ft=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',44); fa=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',32)
+    wm=[(c,fb if i<4 else fr) for i,c in enumerate('PRKRdev')]; step=lambda f,c:f.getlength(c)-.02*190
+    ww=sum(step(f,c) for c,f in wm)
+    x=(W-ww)/2; y=H/2-10
+    for c,f in wm: d.text((x,y),c,font=f,fill=TXT,anchor='ls'); x+=step(f,c)
+    d.text((W/2,y+85),'I build small apps, one at a time.',font=ft,fill=TXT,anchor='ms')
+    d.text((W/2,y+145),'Cortana MCC  ·  Detcoins  ·  Sans  ·  prkrdev.com',font=fa,fill=MUT,anchor='ms')
+    im.save(os.path.join(OUT,'header-youtube.png'))
+youtube()

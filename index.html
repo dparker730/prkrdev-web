@@ -28,14 +28,17 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:12vh 24px 48px}
-.hd{display:flex;align-items:center;gap:14px;margin:0 0 .25em}.hd img{border-radius:10px;border:1px solid var(--line);flex:none}
+.hd{display:flex;align-items:center;gap:18px;margin:0 0 .25em}.hd svg{width:76px;height:76px;flex:none}
 h1{font-size:2.4rem;margin:0;letter-spacing:-.02em}
 h1{font-family:ui-monospace,Consolas,monospace;font-weight:300}
-h1 b{font-weight:800}
+h1 b{font-weight:800}.cut,.hair{stroke-dasharray:1}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wipe{from{clip-path:inset(-.1em 100% -.1em 0)}to{clip-path:inset(-.1em -.1em -.1em 0)}}@keyframes slide{from{opacity:0;transform:translateX(-.35em)}to{opacity:1;transform:none}}
+/* intro: the P is already there, a fast slash cuts it top to bottom, then the name wipes out from behind the tile */
+.cut{animation:dash .2s cubic-bezier(.3,0,.1,1) .35s both}.hair{animation:dash .33s cubic-bezier(.3,0,.1,1) .29s both}
+h1{animation:wipe .5s cubic-bezier(.65,0,.35,1) .6s both}h1 span{display:inline-block;animation:slide .5s cubic-bezier(.65,0,.35,1) .6s both}
+@media(prefers-reduced-motion:reduce){.cut,.hair,h1,h1 span{animation:none}}
 h1 i{font-style:normal}
-@keyframes bl{50%{opacity:0}}
-h1 .blink{animation:bl 1s steps(1) 4}
-h1 span{color:var(--acc)}
 p{color:var(--mute);margin:0 0 2rem}
 h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:2.5rem 0 .75rem}
 a{color:var(--acc)}
@@ -68,7 +71,7 @@ footer{margin-top:4rem;color:var(--mute);font-size:.85rem}
 </head>
 <body>
 <main>
-<div class="hd"><img src="/favicon.svg" alt="" width="44" height="44"><h1 aria-label="PRKRdev"><span aria-hidden="true">&gt;</span> <b aria-hidden="true">PRKR</b><i aria-hidden="true">dev</i><span aria-hidden="true">_</span></h1></div>
+<div class="hd"><svg viewBox="0 0 200 200" aria-hidden="true"><clipPath id="tl"><rect x="1" y="1" width="198" height="198" rx="44"/></clipPath><rect x="1" y="1" width="198" height="198" rx="44" fill="#0b0b0f" stroke="#26262e" stroke-width="2"/><g clip-path="url(#tl)"><line class="hair" x1="193.5" y1="0" x2="0" y2="193.5" pathLength="1" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path class="pg" transform="translate(7 2.75) scale(3)" d="M20.5 53.25V15.25h12a11 11 0 0 1 0 22H20.5" fill="none" stroke="#fff" stroke-width="9"/><line class="cut" x1="160" y1="33.5" x2="43" y2="150.5" stroke="#0b0b0f" stroke-width="10.5" pathLength="1" stroke-dasharray="1"/></g></svg><h1 aria-label="PRKRdev"><span aria-hidden="true"><b>PRKR</b><i>dev</i></span></h1></div>
 <p>Small, focused apps from an independent developer.</p>
 <form id="t" hidden><label for="q" class="sr">Type a command</label><span aria-hidden="true">&gt;</span><input id="q" placeholder="type help" spellcheck="false" autocomplete="off"></form>
 <pre id="o" aria-live="polite"></pre>

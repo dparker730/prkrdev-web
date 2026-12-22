@@ -1,15 +1,5 @@
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 document.getElementById('yr').textContent=new Date().getFullYear();
-// typewriter: types the wordmark, then the "_" cursor blinks; skipped for reduced-motion users
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-const [a,b,d,c]=document.querySelector('h1').children,els=[a,b,d],txt=els.map(e=>e.textContent);
-els.forEach(e=>e.textContent='');
-let i=0,k=0;
-(function type(){
-if(i==els.length)return c.classList.add('blink');
-if(k<txt[i].length)els[i].textContent+=txt[i][k++];else{i++;k=0}
-setTimeout(type,k?90+Math.random()*70:0)})();
-}
 const cards=[...document.querySelectorAll('.card')],name=c=>[...c.querySelector('strong').childNodes].find(n=>n.nodeType==3).textContent.trim();
 // status dots: no-cors fetch resolves (opaque) when the site answers; only a network error marks it down
 cards.forEach(c=>{const d=document.createElement('u');d.className='dot';d.setAttribute('role','img');d.setAttribute('aria-label','status unknown');c.querySelector('strong').prepend(d);

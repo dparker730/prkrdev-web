@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PRKRdev header cycles</title>
+<style>
+:root{--bg:#0b0b0f;--card:#15151b;--line:#26262e;--fg:#f5f5f7;--mute:#8a919c;--ease:cubic-bezier(.65,0,.35,1)}
+body{margin:0;background:#050508;color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:32px}
+h1.pg-title{font-size:20px;margin:0 0 4px}
+p.lead{margin:0 0 8px;color:var(--mute);font-size:14px;max-width:760px}
+section{max-width:760px;margin:28px 0}
+h2{font-size:15px;margin:0 0 2px}
+.note{margin:0 0 10px;color:var(--mute);font-size:13px}
+.beats{margin:10px 0 0;color:var(--mute);font:12px/1.6 ui-monospace,Consolas,monospace}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:40px 36px;min-height:120px;display:flex;align-items:center}
+button{margin-top:10px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+
+/* header at 1.35x real size; everything is in em so it scales */
+.hd{display:flex;align-items:center;gap:.47em;font-size:calc(2.4rem*1.35);line-height:1}
+.hd svg{width:2em;height:2em;flex:none;overflow:visible}
+.hd .nm{font-family:ui-monospace,Consolas,monospace;font-weight:300;letter-spacing:-.02em;white-space:nowrap}
+.hd .nm b{font-weight:800}
+.hd .nm i{font-style:normal}
+.ch{display:inline-block}
+
+/* shared pieces */
+.pg,.cut,.hair{animation-fill-mode:both;animation-timing-function:var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(.12em)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(-.1em 100% -.1em 0)}to{clip-path:inset(-.1em -.1em -.1em 0)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-.35em)}to{opacity:1;transform:none}}
+@keyframes tilein{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* 1 · Type, then cut  (steady 70 ms cadence, no jitter) */
+.v1 .pg{animation:fade .15s linear .2s both}
+.v1 .ch{animation:fade .001s steps(1) calc(.6s + var(--i)*.07s) both;opacity:0}
+.v1 .cut{stroke-dasharray:1;animation:dash .28s var(--ease) 1.5s both}
+
+/* 2 · Cut, then reveal  (name wipes out from behind the tile) */
+.v2 .pg{animation:fade .15s linear .2s both}
+.v2 .cut{stroke-dasharray:1;animation:dash .28s var(--ease) .6s both}
+.v2 .nm{animation:wipe .55s var(--ease) 1.05s both}
+.v2 .nm span.in{display:inline-block;animation:slidein .55s var(--ease) 1.05s both}
+
+/* 3 · Draw, cut, settle  (P drawn in one stroke like slash.gif) */
+.v3 .pg{stroke-dasharray:1;animation:dash .7s var(--ease) .2s both}
+.v3 .cut{stroke-dasharray:1;animation:dash .28s var(--ease) 1.15s both}
+.v3 .ch{opacity:0;animation:rise .35s var(--ease) calc(1.5s + var(--i)*.04s) both}
+
+/* 4 · Scan  (hairline sweeps bottom-left to top-right, the gap opens behind it) */
+.v4 .hair{stroke-dasharray:1;animation:dash .5s var(--ease) .2s both}
+.v4 .pg{animation:fade .2s linear .35s both}
+.v4 .cut{stroke-dasharray:1;animation:dash .28s var(--ease) .85s both}
+.v4 .ch{animation:fade .001s steps(1) calc(1.3s + var(--i)*.07s) both;opacity:0}
+
+/* 5 · Slide-out  (tile settles, name slides out of it, cut seals it) */
+.v5 .tile{animation:tilein .35s var(--ease) .2s both}
+.v5 .nm{animation:slidein .5s var(--ease) .65s both}
+.v5 .cut{stroke-dasharray:1;animation:dash .28s var(--ease) 1.35s both}
+
+@media (prefers-reduced-motion:reduce){.hd *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<body>
+<h1 class="pg-title">PRKRdev header cycles</h1>
+<p class="lead">Five animation cycles for the variant D header. All use one easing curve, fixed timings and no random jitter, and each plays once then holds on the finished mark. Letters are laid out up front, so nothing shifts while they appear.</p>
+<div id="root"></div>
+<script>
+const cycles=[
+ {c:'v1',t:'1 · Type, then cut',n:'Closest to the current header, with a steady cadence instead of random typing.',
+  b:'0.20 P fades in · 0.60 letters at 70 ms each · 1.50 cut draws (280 ms) · holds'},
+ {c:'v2',t:'2 · Cut, then reveal',n:'The mark is finished first; the name wipes out from behind the tile.',
+  b:'0.20 P fades in · 0.60 cut draws (280 ms) · 1.05 name wipes and slides out (550 ms) · holds'},
+ {c:'v3',t:'3 · Draw, cut, settle',n:'P is drawn in one stroke like slash.gif, then cut, then the name rises in.',
+  b:'0.20 P draws (700 ms) · 1.15 cut draws (280 ms) · 1.50 letters rise, 40 ms apart · holds'},
+ {c:'v4',t:'4 · Scan',n:'A hairline sweeps across the tile, the P appears on it, and the cut opens along it.',
+  b:'0.20 hairline sweeps (500 ms) · 0.35 P fades in · 0.85 cut draws (280 ms) · 1.30 letters at 70 ms · holds'},
+ {c:'v5',t:'5 · Slide-out',n:'The tile settles first, the name slides out of it, and the cut seals the mark last.',
+  b:'0.20 tile scales in (350 ms) · 0.65 name slides out (500 ms) · 1.35 cut draws (280 ms) · holds'}
+];
+const tx=7,ty=2.75,k=3;
+function demo(c,i){
+ const hair=c.c=='v4'
+  ?`<line class="hair" x1="0" y1="193.5" x2="193.5" y2="0" pathLength="1" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`
+  :`<line x1="${tx+k*361.25}" y1="${ty-k*300}" x2="${tx-k*238.75}" y2="${ty+k*300}" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
+ const tile=`<svg class="tile" viewBox="0 0 200 200" aria-hidden="true"><clipPath id="t${i}"><rect x="1" y="1" width="198" height="198" rx="44"/></clipPath><rect x="1" y="1" width="198" height="198" rx="44" fill="#0b0b0f" stroke="#26262e" stroke-width="2"/><g clip-path="url(#t${i})">${hair}<path class="pg" pathLength="1" transform="translate(${tx} ${ty}) scale(${k})" d="M20.5 53.25V15.25h12a11 11 0 0 1 0 22H20.5" fill="none" stroke="#fff" stroke-width="9"/><line class="cut" x1="${tx+k*51}" y1="${ty+k*10.25}" x2="${tx+k*12}" y2="${ty+k*49.25}" stroke="#0b0b0f" stroke-width="10.5" pathLength="1"/></g></svg>`;
+ const L=(s,o)=>[...s].map((ch,j)=>`<span class="ch" style="--i:${o+j}">${ch}</span>`).join('');
+ const name=(c.c=='v2')?`<span class="in"><b>PRKR</b><i>dev</i></span>`:`<b>${L('PRKR',0)}</b><i>${L('dev',4)}</i>`;
+ return `<section><h2>${c.t}</h2><p class="note">${c.n}</p><div class="stage"><div class="hd ${c.c}">${tile}<div class="nm" aria-label="PRKRdev">${name}</div></div></div><div class="beats">${c.b}</div><button onclick="rp(this,${i})">Replay</button></section>`;
+}
+function rp(btn,i){const st=btn.parentNode.querySelector('.stage');const h=st.firstChild;st.replaceChild(h.cloneNode(true),h)}
+document.getElementById('root').innerHTML=cycles.map(demo).join('');
+</script>
+</body>
+</html>

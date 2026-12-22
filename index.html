@@ -33,11 +33,11 @@ h1{font-size:2.4rem;margin:0;letter-spacing:-.02em}
 h1{font-family:ui-monospace,Consolas,monospace;font-weight:300}
 h1 b{font-weight:800}.cut,.hair{stroke-dasharray:1}
 @keyframes fade{from{opacity:0}to{opacity:1}}@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes wipe{from{clip-path:inset(-.1em 100% -.1em 0)}to{clip-path:inset(-.1em -.1em -.1em 0)}}@keyframes slide{from{opacity:0;transform:translateX(-.35em)}to{opacity:1;transform:none}}
-/* intro: the P is already there, a fast slash cuts it top to bottom, then the name wipes out from behind the tile */
+@keyframes blink{50%{opacity:0}}
+/* intro: the P is already there, a fast slash cuts it, then app.js types the name behind a blinking cursor */
 .cut{animation:dash .2s cubic-bezier(.3,0,.1,1) .35s both}.hair{animation:dash .33s cubic-bezier(.3,0,.1,1) .29s both}
-h1{animation:wipe .5s cubic-bezier(.65,0,.35,1) .6s both}h1 span{display:inline-block;animation:slide .5s cubic-bezier(.65,0,.35,1) .6s both}
-@media(prefers-reduced-motion:reduce){.cut,.hair,h1,h1 span{animation:none}}
+.cur{text-decoration:none;animation:blink 1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.cut,.hair{animation:none}}
 h1 i{font-style:normal}
 p{color:var(--mute);margin:0 0 2rem}
 h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:2.5rem 0 .75rem}

@@ -1,5 +1,12 @@
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 document.getElementById('yr').textContent=new Date().getFullYear();
+// intro: after the CSS slash, type the name at a steady 70 ms behind a blinking cursor, then clear the cursor; skipped for reduced-motion users
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const el=document.querySelector('h1 span'),cur='<u class="cur">_</u>',draw=n=>el.innerHTML=(n<4?'<b>'+'PRKR'.slice(0,n)+'</b>':'<b>PRKR</b><i>'+'dev'.slice(0,n-4)+'</i>')+cur;
+draw(0);
+for(let n=1;n<=7;n++)setTimeout(()=>draw(n),700+(n-1)*70);
+setTimeout(()=>el.querySelector('.cur').remove(),700+6*70+1500);
+}
 const cards=[...document.querySelectorAll('.card')],name=c=>[...c.querySelector('strong').childNodes].find(n=>n.nodeType==3).textContent.trim();
 // status dots: no-cors fetch resolves (opaque) when the site answers; only a network error marks it down
 cards.forEach(c=>{const d=document.createElement('u');d.className='dot';d.setAttribute('role','img');d.setAttribute('aria-label','status unknown');c.querySelector('strong').prepend(d);

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PRKRdev header: terminal entrance</title>
+<style>
+:root{--bg:#0b0b0f;--card:#15151b;--line:#26262e;--fg:#f5f5f7;--mute:#8a919c;--ease:cubic-bezier(.3,0,.1,1)}
+body{margin:0;background:#050508;color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:32px}
+h1.t{font-size:20px;margin:0 0 4px}p.lead{margin:0 0 8px;color:var(--mute);font-size:14px;max-width:760px}
+section{max-width:760px;margin:28px 0}h2{font-size:15px;margin:0 0 2px}.note{margin:0 0 10px;color:var(--mute);font-size:13px}
+.beats{margin:10px 0 0;color:var(--mute);font:12px/1.6 ui-monospace,Consolas,monospace}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:40px 36px;min-height:120px;display:flex;align-items:center}
+button{margin-top:10px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.hd{display:flex;align-items:center;gap:.47em;font-size:calc(2.4rem*1.35);line-height:1}
+.hd svg{width:2em;height:2em;flex:none}
+.nm{font-family:ui-monospace,Consolas,monospace;font-weight:300;letter-spacing:-.02em;white-space:nowrap;min-width:7ch}
+.nm b{font-weight:800}.nm i{font-style:normal}
+.cur{display:inline-block;animation:blink 1s steps(1) infinite}.done .cur{display:none}
+@keyframes blink{50%{opacity:0}}@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cut,.hair{stroke-dasharray:1}.pre .cut,.pre .hair{stroke-dashoffset:1}
+.go .cut{animation:dash .2s var(--ease) .06s both}.go .hair{animation:dash .33s var(--ease) 0s both}
+</style>
+<body>
+<h1 class="t">PRKRdev header: terminal entrance</h1>
+<p class="lead">The typed entrance applied to the current D header. The P is on screen from the start, the name is typed at a steady 70 ms per letter with a blinking <code>_</code> cursor, and the cut is the same sword slash as the live header.</p>
+<div id="root"></div>
+<script>
+const tx=7,ty=2.75,k=3,TILE=(i)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><clipPath id="t${i}"><rect x="1" y="1" width="198" height="198" rx="44"/></clipPath><rect x="1" y="1" width="198" height="198" rx="44" fill="#0b0b0f" stroke="#26262e" stroke-width="2"/><g clip-path="url(#t${i})"><line class="hair" x1="193.5" y1="0" x2="0" y2="193.5" pathLength="1" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path transform="translate(${tx} ${ty}) scale(${k})" d="M20.5 53.25V15.25h12a11 11 0 0 1 0 22H20.5" fill="none" stroke="#fff" stroke-width="9"/><line class="cut" x1="${tx+k*51}" y1="${ty+k*10.25}" x2="${tx+k*12}" y2="${ty+k*49.25}" stroke="#0b0b0f" stroke-width="10.5" pathLength="1"/></g></svg>`;
+const V=[
+ {m:'A',t:'A · Cut, then type',n:'P is there, the slash lands, then the name types in behind a blinking cursor.',
+  b:'0.00 P on screen · 0.35 slash (200 ms) · 0.70 typing, 70 ms per letter · cursor blinks 1.5 s after the last letter, then clears'},
+ {m:'B',t:'B · Type, then cut',n:'A cursor blinks beside the P first, the name types, and the slash seals the mark last.',
+  b:'0.00 P and blinking cursor · 0.60 typing, 70 ms per letter · +0.30 slash (200 ms) · cursor blinks 1.5 s, then clears'}
+];
+const T=[];
+function play(el,m){
+  (T[el.dataset.i]||[]).forEach(clearTimeout);const ts=T[el.dataset.i]=[];
+  const at=(ms,f)=>ts.push(setTimeout(f,ms)),nm=el.querySelector('.nm');
+  el.className='hd pre';nm.innerHTML='<span class="txt"></span><span class="cur">_</span>';
+  const tx_=nm.querySelector('.txt'),word=['PRKR','dev'];
+  const type=(t0,cb)=>{let n=0;[...'PRKRdev'].forEach((ch,j)=>at(t0+j*70,()=>{tx_.innerHTML=(j<4?'<b>'+'PRKR'.slice(0,j+1)+'</b>':'<b>PRKR</b><i>'+'dev'.slice(0,j-3)+'</i>')}));at(t0+7*70,cb)};
+  const slash=()=>el.classList.add('go'),fin=()=>at(1500,()=>el.classList.add('done'));
+  if(m=='A'){at(350,slash);type(700,fin)}else{type(600,()=>{at(300,slash);fin()})}
+}
+document.getElementById('root').innerHTML=V.map((v,i)=>`<section><h2>${v.t}</h2><p class="note">${v.n}</p><div class="stage"><div class="hd" data-i="${i}"><div class="x">${TILE(i)}</div><div class="nm" aria-label="PRKRdev"></div></div></div><div class="beats">${v.b}</div><button data-i="${i}">Replay</button></section>`).join('');
+document.querySelectorAll('.x').forEach(x=>{x.style.display='contents'});
+const run=i=>play(document.querySelector(`.hd[data-i="${i}"]`),V[i].m);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.i));
+V.forEach((_,i)=>run(i));
+</script>
+</body>
+</html>

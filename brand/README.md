@@ -9,7 +9,9 @@ The mark is a bold **P** cut by a precise diagonal slash, with **dev** set under
 | `logo-circle.svg` | Round avatars (social profiles) |
 | `favicon.svg` | Tab icon: P + cut only (dev is unreadable at 16-32px) |
 | `logo-512.png` | Raster master, full-bleed square (app icons crop their own corners) |
+| `wordmark.svg` / `wordmark.png` | Wide lockup: P tile + PRKRdev, as in the site header. Built by `tools/wordmark.py` (SVG text is live, PNG is rendered with Consolas) |
 | `animations/terminal.gif` | P, blinking cursor, cut, then `dev` typed in. Preferred intro. |
+| `animations/terminal-rkr.gif` | Same intro with `RKR` typed instead of `dev` (P + RKR reads PRKR). Built by `tools/intro_rkr.py` from `terminal.gif` |
 | `animations/slash.gif` | P drawn in one stroke, slash cut, `dev` fades in |
 | `archive/` | Earlier explorations and mockups, kept for reference |
 

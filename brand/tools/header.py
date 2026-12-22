@@ -17,7 +17,7 @@ def make(W,H,name):
     ft=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',int(27*k*S)); fa=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',int(20*k*S))
     wm=[(c,fb if i<4 else fr) for i,c in enumerate('PRKRdev')]
     ww=sum(f.getlength(c) for c,f in wm)-.02*140*k*S*6
-    tag='Small, focused apps from an independent developer.'
+    tag='I build small apps, one at a time.'
     apps='Cortana MCC  ·  Detcoins  ·  Sans  ·  prkrdev.com'
     bw=max(ww,ft.getlength(tag),fa.getlength(apps))
     x0=(430*S+(W*S-430*S-bw)/2)                      # centre in the area right of the profile photo
